@@ -1,0 +1,72 @@
+{
+  "name": "vokabeltrainer",
+  "productName": "VokabelTrainer",
+  "version": "1.0.0",
+  "description": "Quizlet-ähnliche Vokabel-Lern-App mit PDF-Import",
+  "main": "main.js",
+  "author": "VokabelTrainer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "icon": "node scripts/make-icon.js",
+    "prestart": "npm run icon",
+    "start": "electron .",
+    "prebuild": "npm run icon",
+    "build": "electron-builder --win nsis --x64",
+    "dist": "npm run build"
+  },
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "de.vokabeltrainer.app",
+    "productName": "VokabelTrainer",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "pdf-import.js",
+      "package.json",
+      "data/**/*",
+      "assets/**/*",
+      "!node_modules/pdfjs-dist/{legacy,web,types,image_decoders}/**/*",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VokabelTrainer",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "VokabelTrainer Setup.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
