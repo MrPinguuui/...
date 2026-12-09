@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VokabelTrainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-nav="home" aria-label="Zur Startseite">
+      <span class="logo">V</span>
+      <span class="brand-name">VokabelTrainer</span>
+    </button>
+
+    <nav class="nav">
+      <button class="nav-btn" data-nav="home">Lernsets</button>
+      <button class="nav-btn" data-nav="stats">Statistik</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="modal-root"></div>
+
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">Bitte warten …</p>
+  </div>
+
+  <div id="dropHint" class="drop-hint" hidden>
+    PDF hier ablegen, um sie zu importieren
+  </div>
+
+  <script src="node_modules/pdfjs-dist/build/pdf.js"></script>
+  <script src="pdf-import.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
